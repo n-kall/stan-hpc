@@ -1,0 +1,14 @@
+stan_file: models/model.stan
+model_name: model
+
+raw_data:
+  - data/raw1.rds
+  - data/raw2.rds
+
+n_superchains: 1
+chains_per_superchain: 4
+
+seed: 12345
+iter_warmup: 1000
+iter_sampling: 1000
+refresh: 0
