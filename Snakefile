@@ -43,17 +43,6 @@ SUPERCHAIN_IDS = [(chain_super(c)) for c in range(1, N_CHAINS + 1)]
 # Workflow
 # ------------------------------------------------------------------------------
 
-localrules: all
-
-rule all:
-    input:
-        DATA_RDS,
-        EXE_FILE,
-        INIT_RDS,
-        CHAIN_FITS,
-        f"results/joined/{MODEL_NAME}_draws.RDS"
-
-
 # ------------------------------------------------------------------------------
 # 1. Prepare data
 # ------------------------------------------------------------------------------
@@ -138,3 +127,14 @@ rule join_fits:
         chains_per_superchain=CHAINS_PER_SUPER
     script:
         "scripts/join_fits.R"
+
+# ------------------------------------------------------------------------------
+# 5. Diagnose fit
+# ------------------------------------------------------------------------------
+rule diagnose_fit:
+    input:
+        fit=f"results/joined/{MODEL_NAME}_draws.RDS"
+    output:
+        summary=f"results/summary/{MODEL_NAME}_summary.RDS"
+    script:
+        "scripts/diagnose_fit.R"
